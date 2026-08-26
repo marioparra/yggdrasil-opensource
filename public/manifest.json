@@ -1,0 +1,44 @@
+{
+  "arthur-ashford-1943.png": {
+    "title": "Arthur Ashford in uniform",
+    "id": "m-arthur-1943",
+    "category": "photo",
+    "date": "1943",
+    "description": "Taken while home on leave, before shipping out to the Pacific."
+  },
+  "margaret-larkin-1940.png": {
+    "title": "Margaret Rose Larkin",
+    "id": "m-margaret-1940",
+    "category": "photo",
+    "date": "1940",
+    "description": "Margaret at nineteen, the year she started teaching."
+  },
+  "walter-ashford-1920.png": {
+    "title": "Walter Ashford outside the mill",
+    "id": "m-walter-1920",
+    "category": "photo",
+    "date": "1920",
+    "description": "Walter by the loading doors of the Fall Brook Mill."
+  },
+  "josiah-ashford-1895.png": {
+    "title": "Josiah Ashford",
+    "id": "m-josiah-1895",
+    "category": "photo",
+    "date": "abt 1895",
+    "description": "The only known photograph of Josiah, the first Ashford in America."
+  },
+  "ashford-family-1950.png": {
+    "title": "The Ashford family at Fall Brook",
+    "id": "m-family-1950",
+    "category": "photo",
+    "date": "Jul 1950",
+    "description": "Arthur and Margaret with Eleanor, Thomas, and baby Ruth."
+  },
+  "fall-brook-mill-1908.png": {
+    "title": "Fall Brook Mill",
+    "id": "m-mill-1908",
+    "category": "photo",
+    "date": "1908",
+    "description": "The mill where Walter worked; Josiah cut the granite for its 1886 expansion."
+  }
+}

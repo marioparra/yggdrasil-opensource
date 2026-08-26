@@ -1,0 +1,593 @@
+0 HEAD
+1 SOUR Yggdrasil
+2 NAME Yggdrasil Family Tree Archive
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 NOTE Demo dataset. Every person in this file is fictional; any resemblance to real persons is coincidental.
+0 @I1@ INDI
+1 NAME Arthur James /Ashford/
+2 GIVN Arthur James
+2 SURN Ashford
+1 SEX M
+1 BIRT
+2 DATE 3 MAR 1918
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 12 NOV 1994
+2 PLAC Harwick, Bristol County, Massachusetts
+1 BURI
+2 DATE 16 NOV 1994
+2 PLAC Maple Grove Cemetery, Harwick, Massachusetts
+1 OCCU Carpenter
+1 EVEN
+2 TYPE Military Service
+2 DATE FROM 1942 TO 1945
+2 PLAC Pacific Theater
+2 NOTE Served as a Seabee with a naval construction battalion; came home in October 1945 and went back to the trade he learned from his father.
+1 RESI
+2 DATE 1950
+2 PLAC Fall Brook Road, Harwick, Massachusetts
+1 NOTE Arthur apprenticed as a carpenter under his uncle Albert before the war. After 1945 he built many of the houses on the north side of Harwick, including the one he and Margaret lived in for forty years.
+1 SOUR @S1@
+1 FAMC @F2@
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Margaret Rose /Larkin/
+2 GIVN Margaret Rose
+2 SURN Larkin
+1 SEX F
+1 BIRT
+2 DATE 9 AUG 1921
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 2 FEB 2003
+2 PLAC Harwick, Bristol County, Massachusetts
+1 OCCU Schoolteacher
+1 NOTE Taught third grade at the Harwick Grammar School for thirty-one years. Kept the family's photographs and letters, which is why so many of them survive.
+1 SOUR @S5@
+1 FAMC @F3@
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Eleanor /Ashford/
+2 GIVN Eleanor
+2 SURN Ashford
+1 SEX F
+1 BIRT
+2 DATE 17 APR 1946
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 30 JUN 2011
+2 PLAC Portland, Maine
+1 OCCU Librarian
+1 FAMC @F1@
+1 FAMS @F10@
+0 @I4@ INDI
+1 NAME Thomas Walter /Ashford/
+2 GIVN Thomas Walter
+2 SURN Ashford
+1 SEX M
+1 BIRT
+2 DATE 2 JAN 1948
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 8 SEP 2020
+2 PLAC Harwick, Bristol County, Massachusetts
+1 OCCU Machinist
+1 FAMC @F1@
+0 @I5@ INDI
+1 NAME Ruth /Ashford/
+2 GIVN Ruth
+2 SURN Ashford
+1 SEX F
+1 BIRT
+2 DATE 23 MAY 1952
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 4 DEC 2019
+2 PLAC Providence, Rhode Island
+1 OCCU Nurse
+1 FAMC @F1@
+0 @I6@ INDI
+1 NAME Walter /Ashford/
+2 GIVN Walter
+2 SURN Ashford
+1 SEX M
+1 BIRT
+2 DATE 11 JUN 1890
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 27 OCT 1965
+2 PLAC Harwick, Bristol County, Massachusetts
+1 BURI
+2 PLAC Maple Grove Cemetery, Harwick, Massachusetts
+1 OCCU Millwright
+1 RESI
+2 DATE 1920
+2 PLAC Fall Brook Road, Harwick, Massachusetts
+1 NOTE Kept the looms running at the Fall Brook Mill for nearly forty years, from floor boy to head millwright.
+1 SOUR @S1@
+1 FAMC @F4@
+1 FAMS @F2@
+0 @I7@ INDI
+1 NAME Clara /Bennett/
+2 GIVN Clara
+2 SURN Bennett
+1 SEX F
+1 BIRT
+2 DATE 14 FEB 1894
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 19 MAR 1980
+2 PLAC Harwick, Bristol County, Massachusetts
+1 SOUR @S1@
+1 FAMC @F5@
+1 FAMS @F2@
+0 @I8@ INDI
+1 NAME Harold /Ashford/
+2 GIVN Harold
+2 SURN Ashford
+1 SEX M
+1 BIRT
+2 DATE 5 OCT 1916
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 30 NOV 1918
+2 PLAC Harwick, Bristol County, Massachusetts
+2 NOTE Died in the influenza epidemic, a month after his second birthday.
+1 FAMC @F2@
+0 @I9@ INDI
+1 NAME Edith /Ashford/
+2 GIVN Edith
+2 SURN Ashford
+1 SEX F
+1 BIRT
+2 DATE 30 SEP 1922
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 15 JUL 2010
+2 PLAC Fall River, Massachusetts
+1 OCCU Bookkeeper
+1 FAMC @F2@
+0 @I10@ INDI
+1 NAME Samuel /Larkin/
+2 GIVN Samuel
+2 SURN Larkin
+1 SEX M
+1 BIRT
+2 DATE 4 APR 1889
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 21 AUG 1957
+2 PLAC Harwick, Bristol County, Massachusetts
+1 OCCU Grocer
+1 NOTE Ran Larkin's Grocery on Water Street from 1912 until his death; the store stayed in the family until 1971.
+1 FAMC @F6@
+1 FAMS @F3@
+0 @I11@ INDI
+1 NAME Rose /Doyle/
+2 GIVN Rose
+2 SURN Doyle
+1 SEX F
+1 BIRT
+2 DATE 1 MAY 1896
+2 PLAC Gloucester, Essex County, Massachusetts
+1 DEAT
+2 DATE 10 OCT 1974
+2 PLAC Harwick, Bristol County, Massachusetts
+1 FAMC @F7@
+1 FAMS @F3@
+0 @I12@ INDI
+1 NAME John /Larkin/
+2 GIVN John
+2 SURN Larkin
+1 SEX M
+1 BIRT
+2 DATE 18 FEB 1924
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 6 JUN 1944
+2 PLAC Normandy, France
+1 EVEN
+2 TYPE Military Service
+2 DATE FROM 1942 TO 1944
+2 NOTE Private first class, 116th Infantry. Killed in action on D-Day; remembered on the Harwick war memorial.
+1 FAMC @F3@
+0 @I13@ INDI
+1 NAME Frances /Larkin/
+2 GIVN Frances
+2 SURN Larkin
+1 SEX F
+1 BIRT
+2 DATE 12 DEC 1927
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 3 MAR 2015
+2 PLAC Boston, Massachusetts
+1 OCCU Telephone operator
+1 FAMC @F3@
+0 @I14@ INDI
+1 NAME Josiah /Ashford/
+2 GIVN Josiah
+2 SURN Ashford
+1 SEX M
+1 BIRT
+2 DATE 25 DEC 1861
+2 PLAC Alderton, Suffolk, England
+1 DEAT
+2 DATE 9 JAN 1930
+2 PLAC Harwick, Bristol County, Massachusetts
+1 BURI
+2 PLAC Maple Grove Cemetery, Harwick, Massachusetts
+1 IMMI
+2 DATE 12 APR 1884
+2 PLAC Boston, Massachusetts
+2 NOTE Sailed from Liverpool with one trunk and his mason's tools. Sent for no one — the rest of the family stayed in Suffolk.
+1 OCCU Stonemason
+1 NOTE The first Ashford in America. Cut granite for the Fall Brook Mill's 1886 expansion, then stayed on in Harwick. The mill's cornerstone bears his mark.
+1 SOUR @S4@
+1 SOUR @S2@
+1 FAMC @F8@
+1 FAMS @F4@
+0 @I15@ INDI
+1 NAME Martha /Hale/
+2 GIVN Martha
+2 SURN Hale
+1 SEX F
+1 BIRT
+2 DATE 8 NOV 1866
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 22 APR 1942
+2 PLAC Harwick, Bristol County, Massachusetts
+1 FAMC @F9@
+1 FAMS @F4@
+0 @I16@ INDI
+1 NAME Albert /Ashford/
+2 GIVN Albert
+2 SURN Ashford
+1 SEX M
+1 BIRT
+2 DATE 2 JUL 1888
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 9 MAY 1951
+2 PLAC Harwick, Bristol County, Massachusetts
+1 OCCU Carpenter
+1 FAMC @F4@
+0 @I17@ INDI
+1 NAME Nellie /Ashford/
+2 GIVN Nellie
+2 SURN Ashford
+1 SEX F
+1 BIRT
+2 DATE 19 JAN 1893
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 28 AUG 1975
+2 PLAC New Bedford, Massachusetts
+1 FAMC @F4@
+0 @I18@ INDI
+1 NAME George /Bennett/
+2 GIVN George
+2 SURN Bennett
+1 SEX M
+1 BIRT
+2 DATE 15 SEP 1868
+2 PLAC Taunton, Bristol County, Massachusetts
+1 DEAT
+2 DATE 2 DEC 1936
+2 PLAC Harwick, Bristol County, Massachusetts
+1 OCCU Blacksmith
+1 FAMS @F5@
+0 @I19@ INDI
+1 NAME Sarah /Whitcomb/
+2 GIVN Sarah
+2 SURN Whitcomb
+1 SEX F
+1 BIRT
+2 DATE 22 JUN 1870
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 17 JAN 1948
+2 PLAC Harwick, Bristol County, Massachusetts
+1 FAMS @F5@
+0 @I20@ INDI
+1 NAME Charles /Bennett/
+2 GIVN Charles
+2 SURN Bennett
+1 SEX M
+1 BIRT
+2 DATE 8 AUG 1897
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 26 SEP 1918
+2 PLAC Meuse-Argonne, France
+1 EVEN
+2 TYPE Military Service
+2 DATE FROM 1917 TO 1918
+2 NOTE Enlisted the week America entered the war. Fell in the opening days of the Meuse-Argonne offensive.
+1 SOUR @S3@
+1 FAMC @F5@
+0 @I21@ INDI
+1 NAME Alice /Bennett/
+2 GIVN Alice
+2 SURN Bennett
+1 SEX F
+1 BIRT
+2 DATE 3 APR 1900
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 11 NOV 1989
+2 PLAC Harwick, Bristol County, Massachusetts
+1 OCCU Dressmaker
+1 FAMC @F5@
+0 @I22@ INDI
+1 NAME Patrick /Larkin/
+2 GIVN Patrick
+2 SURN Larkin
+1 SEX M
+1 BIRT
+2 DATE 17 MAR 1858
+2 PLAC Ballynor, County Cork, Ireland
+1 DEAT
+2 DATE 30 JAN 1921
+2 PLAC Harwick, Bristol County, Massachusetts
+1 IMMI
+2 DATE 1879
+2 PLAC Boston, Massachusetts
+2 NOTE Came over at twenty-one after two failed harvests; his passage was paid by an uncle already in Boston.
+1 OCCU Laborer
+1 SOUR @S4@
+1 FAMS @F6@
+0 @I23@ INDI
+1 NAME Bridget /Malone/
+2 GIVN Bridget
+2 SURN Malone
+1 SEX F
+1 BIRT
+2 DATE 1863
+2 PLAC County Kerry, Ireland
+1 DEAT
+2 DATE 8 JUN 1935
+2 PLAC Harwick, Bristol County, Massachusetts
+1 FAMS @F6@
+0 @I24@ INDI
+1 NAME Mary /Larkin/
+2 GIVN Mary
+2 SURN Larkin
+1 SEX F
+1 BIRT
+2 DATE 26 OCT 1891
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 14 FEB 1972
+2 PLAC Harwick, Bristol County, Massachusetts
+1 FAMC @F6@
+0 @I25@ INDI
+1 NAME Daniel /Doyle/
+2 GIVN Daniel
+2 SURN Doyle
+1 SEX M
+1 BIRT
+2 DATE 1870
+2 PLAC Gloucester, Essex County, Massachusetts
+1 DEAT
+2 DATE 5 NOV 1943
+2 PLAC Gloucester, Essex County, Massachusetts
+1 OCCU Fisherman
+1 FAMS @F7@
+0 @I26@ INDI
+1 NAME Hannah /Foley/
+2 GIVN Hannah
+2 SURN Foley
+1 SEX F
+1 BIRT
+2 DATE 1874
+2 PLAC Gloucester, Essex County, Massachusetts
+1 DEAT
+2 DATE 20 JUL 1951
+2 PLAC Gloucester, Essex County, Massachusetts
+1 FAMS @F7@
+0 @I27@ INDI
+1 NAME Kathleen /Doyle/
+2 GIVN Kathleen
+2 SURN Doyle
+1 SEX F
+1 BIRT
+2 DATE 9 SEP 1899
+2 PLAC Gloucester, Essex County, Massachusetts
+1 DEAT
+2 DATE 1 JAN 1990
+2 PLAC Gloucester, Essex County, Massachusetts
+1 FAMC @F7@
+0 @I28@ INDI
+1 NAME Edmund /Ashford/
+2 GIVN Edmund
+2 SURN Ashford
+1 SEX M
+1 BIRT
+2 DATE 1832
+2 PLAC Alderton, Suffolk, England
+1 DEAT
+2 DATE 1901
+2 PLAC Alderton, Suffolk, England
+1 OCCU Wheelwright
+1 FAMS @F8@
+0 @I29@ INDI
+1 NAME Eliza /Thornton/
+2 GIVN Eliza
+2 SURN Thornton
+1 SEX F
+1 BIRT
+2 DATE 1836
+2 PLAC Woodbridge, Suffolk, England
+1 DEAT
+2 DATE 1899
+2 PLAC Alderton, Suffolk, England
+1 FAMS @F8@
+0 @I30@ INDI
+1 NAME William /Ashford/
+2 GIVN William
+2 SURN Ashford
+1 SEX M
+1 BIRT
+2 DATE 1858
+2 PLAC Alderton, Suffolk, England
+1 DEAT
+2 DATE 1922
+2 PLAC Alderton, Suffolk, England
+1 NOTE Josiah's elder brother, who stayed in England and took over their father's wheelwright shop.
+1 FAMC @F8@
+0 @I31@ INDI
+1 NAME Reuben /Hale/
+2 GIVN Reuben
+2 SURN Hale
+1 SEX M
+1 BIRT
+2 DATE 1838
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 1912
+2 PLAC Harwick, Bristol County, Massachusetts
+1 OCCU Farmer
+1 FAMS @F9@
+0 @I32@ INDI
+1 NAME Abigail /Crane/
+2 GIVN Abigail
+2 SURN Crane
+1 SEX F
+1 BIRT
+2 DATE 1842
+2 PLAC Harwick, Bristol County, Massachusetts
+1 DEAT
+2 DATE 1920
+2 PLAC Harwick, Bristol County, Massachusetts
+1 FAMS @F9@
+0 @I33@ INDI
+1 NAME Robert /Calloway/
+2 GIVN Robert
+2 SURN Calloway
+1 SEX M
+1 BIRT
+2 DATE 5 JUL 1943
+2 PLAC Portland, Maine
+1 DEAT
+2 DATE 11 JAN 2018
+2 PLAC Portland, Maine
+1 OCCU Draftsman
+1 FAMS @F10@
+0 @I34@ INDI
+1 NAME James /Calloway/
+2 GIVN James
+2 SURN Calloway
+1 SEX M
+1 BIRT
+2 DATE 1970
+2 PLAC Portland, Maine
+1 FAMC @F10@
+0 @I35@ INDI
+1 NAME Laura /Calloway/
+2 GIVN Laura
+2 SURN Calloway
+1 SEX F
+1 BIRT
+2 DATE 1973
+2 PLAC Portland, Maine
+1 FAMC @F10@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 MARR
+2 DATE 14 JUN 1945
+2 PLAC St. Brigid's Church, Harwick, Massachusetts
+1 CHIL @I3@
+1 CHIL @I4@
+1 CHIL @I5@
+0 @F2@ FAM
+1 HUSB @I6@
+1 WIFE @I7@
+1 MARR
+2 DATE 20 SEP 1913
+2 PLAC Harwick, Bristol County, Massachusetts
+1 CHIL @I8@
+1 CHIL @I1@
+1 CHIL @I9@
+0 @F3@ FAM
+1 HUSB @I10@
+1 WIFE @I11@
+1 MARR
+2 DATE 6 JUN 1919
+2 PLAC Harwick, Bristol County, Massachusetts
+1 CHIL @I2@
+1 CHIL @I12@
+1 CHIL @I13@
+0 @F4@ FAM
+1 HUSB @I14@
+1 WIFE @I15@
+1 MARR
+2 DATE 12 MAY 1887
+2 PLAC Harwick, Bristol County, Massachusetts
+1 CHIL @I16@
+1 CHIL @I6@
+1 CHIL @I17@
+0 @F5@ FAM
+1 HUSB @I18@
+1 WIFE @I19@
+1 MARR
+2 DATE 1892
+2 PLAC Taunton, Bristol County, Massachusetts
+1 CHIL @I7@
+1 CHIL @I20@
+1 CHIL @I21@
+0 @F6@ FAM
+1 HUSB @I22@
+1 WIFE @I23@
+1 MARR
+2 DATE 1885
+2 PLAC Boston, Massachusetts
+1 CHIL @I10@
+1 CHIL @I24@
+0 @F7@ FAM
+1 HUSB @I25@
+1 WIFE @I26@
+1 MARR
+2 DATE 1895
+2 PLAC Gloucester, Essex County, Massachusetts
+1 CHIL @I11@
+1 CHIL @I27@
+0 @F8@ FAM
+1 HUSB @I28@
+1 WIFE @I29@
+1 MARR
+2 DATE 1856
+2 PLAC Alderton, Suffolk, England
+1 CHIL @I30@
+1 CHIL @I14@
+0 @F9@ FAM
+1 HUSB @I31@
+1 WIFE @I32@
+1 MARR
+2 DATE 1864
+2 PLAC Harwick, Bristol County, Massachusetts
+1 CHIL @I15@
+0 @F10@ FAM
+1 HUSB @I33@
+1 WIFE @I3@
+1 MARR
+2 DATE 8 OCT 1966
+2 PLAC Harwick, Bristol County, Massachusetts
+1 CHIL @I34@
+1 CHIL @I35@
+0 @S1@ SOUR
+1 TITL 1920 United States Federal Census
+0 @S2@ SOUR
+1 TITL 1900 United States Federal Census
+0 @S3@ SOUR
+1 TITL World War I Draft Registration Cards, 1917-1918
+0 @S4@ SOUR
+1 TITL Boston Passenger Lists, 1820-1943
+0 @S5@ SOUR
+1 TITL Massachusetts Marriage Records
+0 TRLR

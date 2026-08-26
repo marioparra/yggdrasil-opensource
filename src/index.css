@@ -1,0 +1,830 @@
+/*
+   Yggdrasil's light mode
+*/
+
+:root {
+  color-scheme: light;
+  --bg: #f9f9f9;
+  --surface: #ffffff;
+  --hover: #f0f0f0;
+  --navy: #1a2332;
+  --navy-hover: #2a3647;
+  --text: #222222;
+  --muted: #6b6b6b;
+  --border: #e0e0e0;
+  --chart-line: #000000; /* tree connector lines, kept high contrast */
+  --focal-bg: #f6ecd2;      /* the highlighted person, a muted amber */
+  --focal-border: #b8923a;
+
+  --serif: Georgia, 'Times New Roman', Cambria, serif;
+  --sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 
+    Yggdrasil's dark mode 
+*/
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0c0c0d;
+  --hover: #1b1b1c;
+  --navy: #ffffff;
+  --navy-hover: #d6d6d6;
+  --text: #f2f2f2;
+  --muted: #f2f2f2;
+  --border: #000000;
+  --chart-line: #ffffff; /* connector lines go white on black */
+  --focal-bg: #332c14;      /* the amber highlight, darkened to sit on black */
+  --focal-border: #b8923a;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { position: relative; }
+a { color: inherit; text-decoration: none; }
+::selection { background: #d8dce3; }
+
+img { max-width: 100%; }
+
+/* Plain, square scrollbars. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-thumb { background: #cfcfcf; }
+::-webkit-scrollbar-track { background: var(--bg); }
+
+/* Layout */
+.shell { min-height: 100%; display: flex; flex-direction: column; }
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+
+/* HEADER */
+
+.site-header {
+  max-width: 1200px;  
+  margin: 20px auto;
+  background: var(--surface);
+}
+.site-header .container {
+  display: flex; align-items: center; gap: 24px; height: 68px;
+}
+.brand { display: flex; flex-direction: column; line-height: 1.1; }
+.brand .b1 { font-family: var(--serif); font-size: 1.25rem; color: var(--navy); }
+.brand .b2 { font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+
+.nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+.nav a {
+  padding: 8px 14px; font-size: .92rem; color: var(--text); border-bottom: 2px solid transparent;
+}
+.nav a:hover { background: var(--hover); }
+.nav a.active { color: var(--navy); font-weight: 600; border-bottom-color: var(--navy); }
+
+/* The light/dark toggle. A bordered icon button rather than a bare icon, so
+   it reads as an obvious control in the header. Square corners and a 1px
+   border like everything else. */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 34px; margin-left: 8px; padding: 0; flex: none;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 0; cursor: pointer;
+}
+.theme-toggle:hover { background: var(--hover); border-color: var(--navy); color: var(--navy); }
+.theme-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+
+/* The View Tree dropdown, styled to sit among the other nav links. The
+   chevron alone signals that it opens a menu. */
+.nav-dd { position: relative; }
+.nav-dd-btn {
+  padding: 8px 14px; font-size: .92rem; color: var(--text); cursor: pointer;
+  background: none; border: none; border-bottom: 2px solid transparent;
+  font-family: var(--sans); display: inline-flex; align-items: center; gap: 6px;
+}
+.nav-dd-btn:hover { background: var(--hover); }
+.nav-dd-btn[aria-expanded="true"] { color: var(--navy); border-bottom-color: var(--navy); }
+.nav-dd-chev { font-size: .72rem; color: var(--muted); }
+.nav-dd-menu {
+  position: absolute; right: 0; top: 100%; min-width: 250px; z-index: 60;
+  background: var(--surface); border: 1px solid var(--border);
+  /* Two shared grid columns (name, then role) so the "PATERNAL" and
+     "MATERNAL" labels line up vertically across rows instead of each being
+     pushed flush right at a different distance. */
+  display: grid; grid-template-columns: max-content 1fr; column-gap: 16px;
+}
+.nav-dd-menu a {
+  display: grid; grid-template-columns: subgrid; grid-column: 1 / -1;
+  align-items: baseline;
+  padding: 11px 14px; font-size: .9rem; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.nav-dd-menu a:last-child { border-bottom: none; }
+.nav-dd-menu a:hover { background: var(--hover); }
+.nav-dd-menu a.is-active { background: var(--hover); }
+.nav-dd-menu a.is-active .nav-dd-line { color: var(--navy); font-weight: 600; }
+.nav-dd-role { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+/* The labelled break between the main family lines and the add-on trees.
+   Spans both grid columns and isn't clickable. */
+.nav-dd-sep {
+  grid-column: 1 / -1; padding: 8px 14px; background: var(--hover);
+  font-size: .68rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .12em;
+}
+
+.site-footer {
+  margin-top: auto; padding: 28px 0; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: .82rem; text-align: center;
+}
+
+.page { padding: 44px 0 80px; }
+
+/* Typography */
+.serif { font-family: var(--serif); }
+.eyebrow { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.section-title {
+  font-family: var(--serif); font-size: 1.3rem; color: var(--navy); font-weight: 600;
+  margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.muted { color: var(--muted); }
+.faint { color: var(--muted); }
+.center { text-align: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; cursor: pointer; font-size: .9rem; font-weight: 500;
+  background: var(--surface); color: var(--text); border: 1px solid var(--navy);
+  border-radius: 0; font-family: var(--sans);
+}
+.btn:hover { background: var(--hover); }
+/* Primary / active = navy fill (the one allowed accent for active states). */
+.btn-gold { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn-gold:hover { background: var(--navy-hover); }
+.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--navy); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; font-size: .76rem; border-radius: 0;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+.chip:not(:disabled):hover { background: var(--hover); }
+.chip:disabled { opacity: .4; cursor: default; }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 0; }
+.card-pad { padding: 24px; }
+
+/* Person cards */
+.pcard {
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 0;
+}
+.pcard:hover { background: var(--hover); }
+.pcard .pc-name { font-family: var(--serif); font-size: 1rem; color: var(--text); }
+.pcard .pc-meta { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.pcard .pc-role { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.pcard-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
+/* The portrait frame: square, 1px border, grey silhouette fallback. */
+.avatar {
+  position: relative; flex: none; border-radius: 0; overflow: hidden;
+  background: #ececed; border: 1px solid var(--border);
+  display: grid; place-items: center;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar.sz-sm { width: 50px; height: 50px; }
+.avatar.sz-md { width: 64px; height: 64px; }
+.avatar.sz-lg { width: 128px; height: 128px; }
+.avatar.sz-xl { width: 168px; height: 168px; }
+.avatar .sil { width: 60%; height: 60%; color: #c4c4c8; }
+.avatar.male .sil, .avatar.female .sil { color: #c4c4c8; }
+
+/* Search bar */
+.search-wrap { position: relative; width: 100%; }
+.search-field {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 0; padding: 0 14px;
+}
+.search-field:focus-within { border-color: var(--navy); }
+.search-field input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 1rem; padding: 13px 0; font-family: var(--sans);
+}
+.search-field.big input { padding: 16px 0; font-size: 1.08rem; }
+.search-field input::placeholder { color: var(--muted); }
+
+.search-results {
+  position: absolute; z-index: 50; left: 0; right: 0; top: calc(100% - 1px);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 0;
+  overflow: hidden; max-height: 60vh; overflow-y: auto;
+}
+.search-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  cursor: pointer; border-bottom: 1px solid var(--border);
+}
+.search-row:last-child { border-bottom: none; }
+.search-row:hover, .search-row.active { background: var(--hover); }
+.search-row .sr-name { font-family: var(--serif); font-size: .98rem; }
+.search-row .sr-meta { font-size: .8rem; color: var(--muted); }
+.search-empty { padding: 18px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+/* Home page */
+.home-hero { text-align: center; padding: 24px 0 8px; }
+.home-hero h1 {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem); line-height: 1.1; margin: 12px 0 12px;
+  color: var(--navy);
+}
+.home-hero h1 .gold { color: var(--navy); }
+.home-hero .lead { color: var(--muted); max-width: 600px; margin: 0 auto 26px; font-size: 1.04rem; }
+.home-search { max-width: 600px; margin: 0 auto; }
+
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 40px 0;
+  border: 1px solid var(--border); background: var(--surface); }
+.stat { text-align: center; padding: 22px 12px; border-right: 1px solid var(--border); }
+.stat:last-child { border-right: none; }
+.stat .num { font-family: var(--serif); font-size: 1.8rem; color: var(--navy); }
+.stat .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+.featured-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.featured { display: grid; grid-template-columns: 132px 1fr; gap: 22px; align-items: center; padding: 24px; }
+.featured h2 { font-family: var(--serif); font-size: 1.5rem; margin: 8px 0 6px; color: var(--navy); font-weight: 600; }
+/* Whole card is a link to the ancestor chart */
+a.featured-link { color: inherit; text-decoration: none; cursor: pointer; }
+a.featured-link:hover { background: var(--hover); border-color: var(--navy); }
+.featured-cta {
+  display: inline-block; margin-top: 14px; font-size: .88rem; font-weight: 600;
+  color: var(--navy);
+}
+a.featured-link:hover .featured-cta { text-decoration: underline; }
+@media (max-width: 900px) { .featured-pair { grid-template-columns: 1fr; } }
+
+/* Person profile page */
+.profile-hero { display: grid; grid-template-columns: 168px 1fr; gap: 32px; padding: 32px; }
+.profile-hero h1 {
+  font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.7rem);
+  margin: 6px 0 8px; color: var(--navy); line-height: 1.08;
+}
+.profile-dates { font-size: 1.05rem; color: var(--muted); }
+.profile-facts { display: flex; flex-wrap: wrap; gap: 0; margin-top: 20px;
+  border: 1px solid var(--border); }
+.fact { padding: 10px 16px; font-size: .88rem; border-right: 1px solid var(--border); }
+.fact:last-child { border-right: none; }
+.fact b { color: var(--navy); font-weight: 600; display: block; font-size: .66rem;
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
+.profile-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.cols-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; }
+.section { margin-top: 48px; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: ''; position: absolute; left: 5px; top: 4px; bottom: 4px; width: 1px; background: var(--border);
+}
+.tl-item { position: relative; padding: 0 0 22px 8px; }
+.tl-item::before {
+  content: ''; position: absolute; left: -24px; top: 5px; width: 9px; height: 9px;
+  background: var(--navy);
+}
+.tl-date { font-size: .8rem; color: var(--muted); }
+.tl-label { font-family: var(--serif); font-size: 1.05rem; color: var(--text); margin: 1px 0; }
+.tl-place { font-size: .88rem; color: var(--text); }
+.tl-note { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+
+/* Media gallery */
+.media-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.media-item { display: flex; flex-direction: column; gap: 6px; }
+.media-thumb {
+  position: relative; aspect-ratio: 1; border-radius: 0; overflow: hidden; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); padding: 0;
+  display: block; width: 100%;
+}
+.media-thumb:hover { background: var(--hover); }
+.media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-thumb .doc {
+  width: 100%; height: 100%; display: grid; place-items: center; gap: 6px;
+  color: var(--muted); padding: 12px; text-align: center; font-size: .8rem;
+}
+.media-thumb .doc .doc-kind { font-family: var(--serif); font-size: 1.1rem; color: var(--navy); }
+.media-cap { font-size: .76rem; color: var(--muted); line-height: 1.35; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: rgba(26, 35, 50, 0.88); padding: 32px;
+}
+.lightbox img { max-width: 92vw; max-height: 82vh; border: 1px solid #fff; background: #fff; }
+.lightbox .lb-cap { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center;
+  color: #f0f0f0; font-size: .9rem; }
+.lightbox .lb-close, .lightbox .lb-nav {
+  position: absolute; top: 20px; right: 24px; min-width: 44px; height: 40px; padding: 0 12px;
+  display: grid; place-items: center; cursor: pointer; font-size: .9rem;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 0;
+}
+.lightbox .lb-nav { top: 50%; transform: translateY(-50%); }
+.lightbox .lb-prev { left: 20px; right: auto; }
+.lightbox .lb-next { right: 20px; }
+
+/* Edit-mode inputs. Square with a navy focus ring, no rounding, so the
+   form fields belong to the same archive as everything else. */
+.edit-input {
+  font-family: var(--sans); font-size: .9rem; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 0;
+  padding: 6px 9px; width: 100%; outline: none;
+}
+.edit-input:focus { border-color: var(--navy); }
+.edit-label {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+.edit-narrow { max-width: 90px; }
+.edit-notes { min-height: 110px; resize: vertical; font-family: var(--sans); line-height: 1.5; }
+.edit-name-row { display: flex; gap: 10px; margin: 4px 0 6px; flex-wrap: wrap; }
+.edit-name-row .edit-label { flex: 1; min-width: 140px; }
+.edit-pair { display: flex; gap: 8px; flex: 1; }
+.profile-edit-actions { position: absolute; top: 0; right: 0; display: flex; gap: 8px; }
+.save-error { color: #8a1f1f; font-size: .82rem; margin: 6px 0; }
+.notes-text { white-space: pre-wrap; color: var(--text); font-size: .92rem; }
+.section-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.btn-small { font-size: .76rem; padding: 4px 10px; }
+
+/* Timeline edit rows */
+.tl-edit-row { display: flex; gap: 8px; margin-bottom: 4px; }
+.tl-edit-date { max-width: 140px; }
+.added-chip {
+  display: inline-block; margin-left: 8px; padding: 1px 6px; font-size: .64rem;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--surface);
+  background: var(--navy); vertical-align: 2px;
+}
+
+/* "edited" field indicator + inline history */
+.edited-wrap { position: relative; display: inline-block; margin-left: 8px; }
+.edited-mark {
+  font-size: .64rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--navy); background: none; border: 1px dotted var(--navy);
+  border-radius: 0; padding: 1px 6px; cursor: pointer; vertical-align: 2px;
+}
+.edited-mark.all-undone { color: var(--muted); border-color: var(--muted); }
+.edited-mark:hover { background: var(--hover); }
+.field-history {
+  position: absolute; z-index: 50; top: calc(100% + 6px); left: 0;
+  min-width: 320px; max-width: 440px; background: var(--surface);
+  border: 1px solid var(--border); padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 8px;
+  font-size: .8rem; font-weight: 400; letter-spacing: normal; text-transform: none;
+}
+.fh-title {
+  font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+.fh-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+.fh-row .fh-detail { color: var(--text); }
+.fh-row .fh-meta { grid-column: 1; color: var(--muted); font-size: .72rem; }
+.fh-row.undone .fh-detail { text-decoration: line-through; color: var(--muted); }
+.fh-btn {
+  grid-row: 1 / span 2; grid-column: 2; justify-self: end;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 0;
+  font-size: .74rem; padding: 3px 10px; cursor: pointer; color: var(--navy);
+}
+.fh-btn:hover { background: var(--hover); }
+
+/* Add-fact form */
+.add-fact { margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+.add-fact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.add-fact-actions { display: flex; gap: 8px; }
+@media (max-width: 700px) { .add-fact-grid { grid-template-columns: 1fr; } }
+
+/* Recent Changes page */
+.changes-list { display: flex; flex-direction: column; }
+.change-row {
+  display: flex; justify-content: space-between; gap: 16px; align-items: center;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+}
+.change-row:last-child { border-bottom: none; }
+.change-row .ch-main { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.change-row .ch-person a { font-family: var(--serif); color: var(--navy); text-decoration: none; }
+.change-row .ch-person a:hover { text-decoration: underline; }
+.change-row .ch-field {
+  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.change-row .ch-detail { font-size: .86rem; color: var(--text); }
+.change-row.undone .ch-detail, .change-row.undone .ch-field { text-decoration: line-through; color: var(--muted); }
+.change-row .ch-side { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+.change-row .ch-time { font-size: .74rem; color: var(--muted); }
+.nav-count {
+  display: inline-block; margin-left: 6px; min-width: 18px; text-align: center;
+  background: var(--navy); color: var(--surface); font-size: .68rem; padding: 1px 5px;
+}
+/* Quiet icon-only nav entry (edit history) */
+.nav a.nav-icon {
+  display: inline-flex; align-items: center; padding: 8px 10px; color: var(--muted);
+}
+.nav a.nav-icon:hover { color: var(--navy); }
+.nav a.nav-icon.active { color: var(--navy); border-bottom-color: var(--navy); }
+.nav a.nav-icon .nav-count { margin-left: 4px; }
+
+/* The record modal: original scan on the left, transcription on the right. */
+.rec-modal {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: rgba(26, 35, 50, 0.88); padding: 24px;
+}
+.rec-panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 0;
+  width: min(1200px, 96vw); max-height: 92vh; display: flex; flex-direction: column;
+}
+.rec-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.rec-head h2 { font-family: var(--serif); font-size: 1.2rem; color: var(--navy); margin: 0; }
+.rec-head .rec-sub { font-size: .8rem; color: var(--muted); margin-top: 4px; max-width: 70ch; }
+.rec-close {
+  flex-shrink: 0; min-width: 44px; height: 36px; padding: 0 12px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  border-radius: 0; font-size: .85rem;
+}
+.rec-close:hover { background: var(--hover); }
+.rec-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; flex: 1; }
+.rec-image {
+  background: var(--navy); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 16px; gap: 8px; min-height: 320px;
+}
+.rec-image a { display: contents; }
+.rec-image img { max-width: 100%; max-height: calc(92vh - 160px); object-fit: contain;
+  border: 1px solid #fff; background: #fff; cursor: zoom-in; }
+.rec-image-hint { color: #c9cdd4; font-size: .72rem; letter-spacing: .06em; }
+.rec-detail { overflow-y: auto; padding: 16px 20px; }
+.rec-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.rec-table th, .rec-table td {
+  text-align: left; padding: 6px 10px; border: 1px solid var(--border); vertical-align: top;
+}
+.rec-table th { background: var(--bg); color: var(--muted); font-weight: 600; width: 38%; }
+.rec-table thead th { width: auto; }
+.rec-household { margin-top: 18px; }
+.rec-person-link { color: var(--navy); text-decoration: underline; }
+.rec-person-link:hover { color: var(--navy-hover); }
+.rec-facts { margin-top: 18px; }
+.rec-facts-label {
+  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px;
+}
+.rec-fact { font-size: .84rem; color: var(--text); padding: 2px 0; }
+@media (max-width: 800px) {
+  .rec-body { grid-template-columns: 1fr; overflow-y: auto; }
+  .rec-image img { max-height: 40vh; }
+  .rec-detail { overflow-y: visible; }
+}
+
+/* Segmented control: joined buttons, the active one filled navy. */
+.seg { display: inline-flex; margin-right: 10px; }
+.seg .btn + .btn { margin-left: -1px; }
+
+/* Pedigree charts and the pan/zoom stage */
+/* The chart card breaks out wider than the 1080px text column so the
+   fit-to-width tree renders larger; centred on the column's axis. */
+.chart-stage { width: min(94vw, 1600px); margin-left: 50%; transform: translateX(-50%); }
+
+/* The breakout card splits into a docked control panel and the chart canvas.
+   The shell owns the height so both columns share it; the toolbar scrolls
+   internally when a person has a long list of children. */
+.chart-shell { display: flex; align-items: stretch; height: clamp(520px, 80vh, 1040px); }
+.chart-canvas { position: relative; flex: 1 1 auto; min-width: 0; }
+
+.chart-toolbar {
+  flex: 0 0 236px; width: 236px; overflow-y: auto;
+  padding: 18px; display: flex; flex-direction: column;
+  background: var(--bg); border-right: 1px solid var(--border);
+}
+.tb-section { display: flex; flex-direction: column; gap: 8px; }
+.tb-section + .tb-section { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+.tb-label {
+  font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+.tb-note { font-size: .76rem; line-height: 1.45; color: var(--muted); margin: 0 0 2px; }
+.tb-note b { color: var(--text); font-weight: 600; }
+/* In the panel, buttons run full-width and left-aligned so they read as a list. */
+.chart-toolbar .btn,
+.chart-toolbar .chip { width: 100%; justify-content: flex-start; }
+.chart-toolbar .depth-select { width: 100%; }
+.tb-child { text-align: left; }
+
+@media (max-width: 760px) {
+  /* Stack the panel above the chart on narrow screens. */
+  .chart-shell { flex-direction: column; height: auto; }
+  .chart-canvas { height: clamp(420px, 70vh, 720px); }
+  .chart-toolbar {
+    flex: none; width: auto; max-height: 320px;
+    border-right: none; border-bottom: 1px solid var(--border);
+  }
+}
+
+.panzoom-viewport {
+  position: relative; overflow: hidden; height: 100%;
+  background: var(--surface); cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none;
+}
+.panzoom-viewport.grabbing { cursor: grabbing; }
+.panzoom-content { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.panzoom-content.animate { transition: transform .18s ease-out; }
+
+.panzoom-controls { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 5; }
+.pz-btn {
+  min-width: 34px; height: 34px; padding: 0 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor: pointer; font-size: 1rem;
+  border-radius: 0; line-height: 1; display: grid; place-items: center;
+}
+.pz-btn:hover { background: var(--hover); }
+.pz-reset { font-size: .82rem; }
+
+/* Compact vertical "triangle" tree. Boxes sit close together. */
+.tree { display: inline-block; text-align: center; padding: 4px 8px; }
+.tree ul {
+  position: relative; display: flex; justify-content: center; align-items: flex-start;
+  /* padding shorthand: the UA default padding-inline-start (40px) must be
+     zeroed too, or every nested ul sits 20px right of its box centre and the
+     hub/connector geometry silently skews. */
+  padding: 16px 0 0; margin: 0; list-style: none;
+}
+.tree li {
+  list-style: none; position: relative; padding: 16px 5px 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+/* Sibling crossbars + corner verticals. */
+.tree li::before, .tree li::after {
+  content: ''; position: absolute; top: 0; right: 50%; width: 50%; height: 16px;
+  border-top: 1px solid var(--chart-line);
+}
+.tree li::after { right: auto; left: 50%; border-left: 1px solid var(--chart-line); }
+.tree li::before { border-right: 1px solid var(--chart-line); }
+.tree li:first-child::before, .tree li:last-child::after { border: none; }
+/* Vertical line from a parent box down to its children's crossbar. */
+.tree ul ul::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: 0; height: 16px;
+  border-left: 1px solid var(--chart-line);
+}
+/* The root row has no incoming connectors. */
+.tree > ul { padding-top: 0; }
+.tree > ul > li { padding-top: 0; }
+.tree > ul > li::before, .tree > ul > li::after { display: none; }
+
+.ped-box {
+  position: relative; width: 126px; min-height: 44px; border: 1px solid var(--border);
+  background: var(--surface); text-align: center; border-radius: 0;
+}
+.ped-box:hover { background: var(--hover); }
+.ped-box.is-root { border: 1px solid var(--focal-border); background: var(--focal-bg); }
+.ped-box.is-root:hover { background: var(--focal-bg); }
+.ped-box.empty { background: var(--bg); color: var(--muted); padding: 6px 8px; }
+.ped-box-link { display: block; padding: 6px 8px; color: inherit; cursor: pointer; }
+.ped-box-link:hover .ped-name { text-decoration: underline; }
+/* Every box except the root is a real button (click to re-centre), so the
+   native button chrome has to go. */
+.ped-box-btn { width: 100%; border: 0; background: none; font: inherit; text-align: center; }
+.ped-name { font-family: var(--serif); font-size: .8rem; color: var(--text); line-height: 1.2; }
+.ped-dates { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+
+/* The relation pill: "Direct ancestor", "Blood relative" or "By marriage"
+   (the focal person and unknowns get none). It re-reads on every re-centre
+   since it's always relative to whoever holds the focus. Deliberately tiny
+   and quiet, and the emphasis is inverted from what you'd expect: ancestors
+   recede into the surround because they're most of the chart, while the
+   people who married into the line get the navy accent so they stand out
+   at a glance. */
+.ped-rel {
+  margin-top: 3px; font-family: var(--sans); font-size: .56rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em; line-height: 1;
+}
+.ped-rel-ancestor { color: var(--muted); }
+.ped-rel-blood { color: var(--muted); }
+.ped-rel-marriage { color: var(--navy); }
+
+/* Tooltip shown on the newly-anchored root after clicking a node. Sits to the
+   right of the box so it clears the downward connectors. */
+/* The whole popover is one link; clicking anywhere on it opens the profile. */
+.ped-tip {
+  display: block; position: absolute; top: 0; left: calc(100% + 8px); z-index: 10;
+  width: max-content; max-width: 200px; text-align: left; cursor: pointer;
+  text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--navy); border-radius: 0; padding: 8px 10px;
+}
+.ped-tip:hover { background: var(--hover); }
+.ped-tip-name { display: block; font-family: var(--serif); font-size: .82rem; font-weight: 600; color: var(--navy); line-height: 1.2; }
+.ped-tip-dates { display: block; font-size: .7rem; color: var(--muted); margin: 2px 0 6px; }
+.ped-tip-link { display: inline-block; font-size: .74rem; font-weight: 600; color: var(--navy); border-bottom: 1px solid var(--navy); }
+.ped-tip:hover .ped-tip-link { color: var(--navy-hover); border-color: var(--navy-hover); }
+
+/* The hourglass family view.
+   The whole chart shrink-wraps its content so PanZoom can measure and fit
+   it. The top half is a 1fr/auto/1fr grid: equal side tracks keep the seam
+   between father and mother on the centre column no matter what the two
+   sides weigh, and the bottom spine (a centred ul/li tree) hangs from that
+   same axis. Everything here uses an ft- prefix so it can never collide
+   with the .fam-* family-unit page styles further down. */
+.ft-chart { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: 34px 8px 16px; }
+
+/* The parent→focal connector (marriage bar + drop) is drawn here, over the
+   measured positions of the actual parent boxes, so it always joins them even
+   when the two ancestor sides don't line up on the centre axis. */
+.ft-links { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ft-links line, .ft-links path { stroke: var(--chart-line); stroke-width: 1; }
+
+/* The two side cells are pinned to equal width in JS to keep the chart balanced;
+   the 6px centre cell is just the gap the parents meet across. */
+.ft-top { display: flex; align-items: flex-end; justify-content: center; }
+.ft-cell { display: flex; align-items: flex-end; }
+.ft-cell-l { justify-content: flex-end; }
+.ft-cell-r { justify-content: flex-start; }
+.ft-cell-c { flex: 0 0 auto; width: 6px; }
+
+/* Vertical gap between the parents and the focal generation; the drop is drawn
+   over it by .ft-links. */
+.ft-join { width: 0; height: 26px; }
+.ft-hub { width: 0; height: 0; }
+
+/* Each (grand)parent + their one generation of children. */
+.ft-mini { padding: 0; }
+
+/* A person and their spouse, side by side, joined by a short marriage bar. */
+.ft-couple { display: inline-flex; align-items: center; }
+.ft-bond { flex: 0 0 auto; width: 10px; height: 0; border-top: 1px solid var(--chart-line); }
+
+/* The focal person's parents get a quiet emphasis (the centre couple already
+   uses .is-root); collateral relatives stay plain. */
+.ped-box.is-parent { border-color: var(--navy); }
+
+/* "Line continues" stub: a small triangle marking that a person has relatives
+   the focused chart isn't showing, more ancestors above or descendants
+   below. Its absence is the real signal: no triangle means a genuine dead
+   end, visible before you click onto someone. */
+.ft-more {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0; pointer-events: none;
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+}
+.ft-more-down { bottom: -10px; border-top: 6px solid var(--chart-line); }
+.ft-more-up { top: -10px; border-bottom: 6px solid var(--chart-line); }
+
+/* The caption for an ancestral dead end, a person at the top of a line
+   with no recorded parents (every genealogist's "brick wall"). Sits just
+   above the box where the "continues up" triangle would otherwise be. */
+.ft-end {
+  position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; pointer-events: none;
+  font-family: var(--sans); font-size: .6rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--focal-border);
+}
+
+/* The whole-family view, the layered graph.
+   Every person in the connected family, positioned absolutely by
+   webLayout.js over one SVG layer that draws all the parent-child elbows
+   and marriage bars. Boxes sit on top of the lines, and the focal person
+   keeps the same .is-root emphasis as in the hourglass. */
+.web-chart { position: relative; }
+.web-edges { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.web-edges line, .web-edges path { stroke: var(--chart-line); stroke-width: 1.4; }
+.web-box {
+  position: absolute; width: 168px; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.web-box .ped-box-link { width: 100%; padding: 5px 6px; }
+
+/* The "how do I navigate this" guide above the chart. Quiet and scannable. */
+.chart-help { font-size: .82rem; color: var(--muted); }
+.chart-help .eyebrow { display: block; margin-bottom: 8px; }
+.chart-help ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; max-width: 760px; }
+.chart-help li { line-height: 1.5; }
+.chart-help b { color: var(--text); font-weight: 600; }
+
+/* Generation-depth dropdown, dressed to match the navy-bordered buttons. */
+.depth-select { position: relative; display: inline-flex; align-items: stretch; }
+.depth-select::after {
+  content: '▾'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  pointer-events: none; color: var(--navy); font-size: .8rem;
+}
+.depth-select select {
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  padding: 9px 28px 9px 14px; font-family: var(--sans); font-size: .9rem; font-weight: 500;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--navy); border-radius: 0; cursor: pointer;
+}
+.depth-select select:hover { background: var(--hover); }
+.depth-select select:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+
+/* Descendant tree */
+.desc-node { position: relative; }
+.desc-self { margin: 5px 0; position: relative; display: inline-block; }
+.desc-children { margin-left: 24px; padding-left: 22px; position: relative; border-left: 1px solid var(--border); }
+.desc-children > .desc-node > .desc-self::before {
+  content: ''; position: absolute; left: -22px; top: 24px; width: 20px; border-top: 1px solid var(--border);
+}
+
+/* Family unit page */
+.fam-couple { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.fam-bond { text-align: center; color: var(--muted); font-size: .82rem; }
+.fam-bond .ring { display: block; font-family: var(--serif); color: var(--navy); font-size: 1rem; margin-bottom: 2px; }
+.fam-children { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); }
+
+/* People index */
+.alpha-nav {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 2px;
+  padding: 8px 0; margin-bottom: 8px; background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.alpha-link {
+  min-width: 30px; height: 30px; padding: 0 6px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--navy); font-size: .82rem; font-weight: 600;
+  cursor: pointer; border-radius: 0;
+}
+.alpha-link:hover:not(:disabled) { background: var(--navy); color: #fff; border-color: var(--navy); }
+.alpha-link:disabled { color: var(--muted); opacity: .4; cursor: default; }
+
+.people-group { scroll-margin-top: 64px; margin-bottom: 28px; }
+.people-letter {
+  font-size: 1.4rem; color: var(--navy); font-weight: 600;
+  border-bottom: 1px solid var(--navy); padding-bottom: 6px; margin: 24px 0 10px;
+}
+.people-count { font-family: var(--sans); font-size: .76rem; color: var(--muted); font-weight: 400; margin-left: 10px; }
+.people-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+}
+.people-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 6px 8px; color: inherit; text-decoration: none; border-bottom: 1px solid var(--border);
+}
+.people-row:hover { background: var(--hover); }
+.people-row:hover .people-name { text-decoration: underline; }
+.people-name { font-family: var(--serif); font-size: .92rem; color: var(--navy); }
+.people-dates { font-size: .76rem; color: var(--muted); white-space: nowrap; }
+
+/* Loading and error screens */
+.loader-screen { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; z-index: 200; }
+.loader-screen h2 { font-family: var(--serif); color: var(--navy); font-weight: 600; font-size: 1.5rem; margin: 0 0 8px; }
+.loader-screen p { color: var(--muted); }
+.skeleton { background: var(--hover); border-radius: 0; }
+
+/* Small utilities */
+.row { display: flex; align-items: center; gap: 10px; }
+.wrap { flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.grow { flex: 1; }
+.mt-2 { margin-top: 8px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.empty-note { padding: 28px; text-align: center; color: var(--muted);
+  border: 1px solid var(--border); background: var(--surface); border-radius: 0; font-size: .92rem; }
+.back-link { display: inline-block; color: var(--navy); font-size: .88rem; margin-bottom: 20px; text-decoration: underline; cursor: pointer; }
+code { background: var(--hover); padding: 1px 5px; font-size: .9em; }
+
+/* Responsive tweaks */
+@media (max-width: 860px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border); }
+  .cols { grid-template-columns: 1fr; }
+  .featured { grid-template-columns: 1fr; text-align: center; }
+  .featured .avatar { margin: 0 auto; }
+  .profile-hero { grid-template-columns: 1fr; text-align: center; padding: 24px; }
+  .profile-hero .avatar { margin: 0 auto; }
+  .profile-facts, .profile-actions { justify-content: center; }
+}
+@media (max-width: 520px) {
+  .container { padding: 0 18px; }
+  .brand .b2 { display: none; }
+}
+
+/* Dark-mode overrides */
+/* Spots that used hard-coded colours (so they don't track the variables) plus
+   the few elements that fill the accent and therefore need dark text now that
+   --navy is light. Everything else inherits the inverted variables already. */
+:root[data-theme="dark"] ::selection { background: #333333; }
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #333333; }
+
+/* Accent-filled elements: the white --navy background now needs black text. */
+:root[data-theme="dark"] .btn-gold { color: var(--bg); }
+:root[data-theme="dark"] .alpha-link:hover:not(:disabled) { color: var(--bg); }
+
+/* Portrait placeholders. */
+:root[data-theme="dark"] .avatar { background: #161617; }
+:root[data-theme="dark"] .avatar .sil,
+:root[data-theme="dark"] .avatar.male .sil,
+:root[data-theme="dark"] .avatar.female .sil { color: #404042; }
+
+/* Root pedigree box highlight: a subtle neutral lift, since the accent
+   border is white here. */
+:root[data-theme="dark"] .ped-box.is-root { background: #141415; }
+
+/* The record-scan backdrop stays black rather than following the
+   now-white --navy variable. */
+:root[data-theme="dark"] .rec-image { background: #000000; }
+
+/* Validation text needs to lift off the dark surface. */
+:root[data-theme="dark"] .save-error { color: #e08585; }

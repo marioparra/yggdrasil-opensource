@@ -1,0 +1,145 @@
+{
+ "1": {
+  "personaId": "demo-arthur",
+  "name": "Arthur James Ashford",
+  "records": [
+   {
+    "citationId": "demo-census-1920",
+    "title": "1920 United States Federal Census",
+    "description": "Year: 1920; Census Place: Harwick, Bristol, Massachusetts; Roll: 1920-114; Page: 7A; Enumeration District: 42",
+    "imageFile": "census-1920-ashford-household.png",
+    "facts": [
+     { "type": "Residence", "date": "1920", "place": "Harwick, Massachusetts" }
+    ],
+    "transcribedFields": {
+     "fields": {
+      "Name": "Arthur Ashford",
+      "Age in 1920": "1",
+      "Birth Year": "abt 1918",
+      "Birthplace": "Massachusetts",
+      "Home in 1920": "Fall Brook Road, Harwick, Massachusetts",
+      "Relation to Head": "Son"
+     },
+     "household": [
+      { "Name": "Walter Ashford", "Age": "29", "Relation": "Head", "personRef": "6" },
+      { "Name": "Clara Ashford", "Age": "25", "Relation": "Wife", "personRef": "7" },
+      { "Name": "Arthur Ashford", "Age": "1", "Relation": "Son", "personRef": "1" }
+     ]
+    }
+   }
+  ]
+ },
+ "6": {
+  "personaId": "demo-walter",
+  "name": "Walter Ashford",
+  "records": [
+   {
+    "citationId": "demo-census-1920",
+    "title": "1920 United States Federal Census",
+    "description": "Year: 1920; Census Place: Harwick, Bristol, Massachusetts; Roll: 1920-114; Page: 7A; Enumeration District: 42",
+    "imageFile": "census-1920-ashford-household.png",
+    "facts": [
+     { "type": "Residence", "date": "1920", "place": "Fall Brook Road, Harwick, Massachusetts" },
+     { "type": "Occupation", "date": "1920", "place": "Millwright, cotton mill" }
+    ],
+    "transcribedFields": {
+     "fields": {
+      "Name": "Walter Ashford",
+      "Age in 1920": "29",
+      "Birth Year": "abt 1891",
+      "Birthplace": "Massachusetts",
+      "Home in 1920": "Fall Brook Road, Harwick, Massachusetts",
+      "Occupation": "Millwright"
+     },
+     "household": [
+      { "Name": "Walter Ashford", "Age": "29", "Relation": "Head", "personRef": "6" },
+      { "Name": "Clara Ashford", "Age": "25", "Relation": "Wife", "personRef": "7" },
+      { "Name": "Arthur Ashford", "Age": "1", "Relation": "Son", "personRef": "1" }
+     ]
+    }
+   }
+  ]
+ },
+ "7": {
+  "personaId": "demo-clara",
+  "name": "Clara Bennett",
+  "records": [
+   {
+    "citationId": "demo-census-1920",
+    "title": "1920 United States Federal Census",
+    "description": "Year: 1920; Census Place: Harwick, Bristol, Massachusetts; Roll: 1920-114; Page: 7A; Enumeration District: 42",
+    "imageFile": "census-1920-ashford-household.png",
+    "facts": [
+     { "type": "Residence", "date": "1920", "place": "Fall Brook Road, Harwick, Massachusetts" }
+    ],
+    "transcribedFields": {
+     "fields": {
+      "Name": "Clara Ashford",
+      "Age in 1920": "25",
+      "Birth Year": "abt 1894",
+      "Birthplace": "Massachusetts",
+      "Relation to Head": "Wife"
+     },
+     "household": [
+      { "Name": "Walter Ashford", "Age": "29", "Relation": "Head", "personRef": "6" },
+      { "Name": "Clara Ashford", "Age": "25", "Relation": "Wife", "personRef": "7" },
+      { "Name": "Arthur Ashford", "Age": "1", "Relation": "Son", "personRef": "1" }
+     ]
+    }
+   }
+  ]
+ },
+ "14": {
+  "personaId": "demo-josiah",
+  "name": "Josiah Ashford",
+  "records": [
+   {
+    "citationId": "demo-passenger-1884",
+    "title": "Boston Passenger Lists, 1820-1943",
+    "description": "Arrival: Boston, Massachusetts, 12 Apr 1884; Ship: Catalonia; Port of Departure: Liverpool, England",
+    "imageFile": "passenger-list-1884-catalonia.png",
+    "facts": [
+     { "type": "Immigration", "date": "12 Apr 1884", "place": "Boston, Massachusetts" }
+    ],
+    "transcribedFields": {
+     "fields": {
+      "Name": "Josiah Ashford",
+      "Age": "22",
+      "Occupation": "Mason",
+      "Port of Departure": "Liverpool, England",
+      "Ship": "Catalonia",
+      "Arrival Date": "12 Apr 1884"
+     },
+     "related": [
+      { "Name": "Josiah Ashford", "Age": "22", "Occupation": "Mason", "personRef": "14" }
+     ]
+    }
+   }
+  ]
+ },
+ "20": {
+  "personaId": "demo-charles",
+  "name": "Charles Bennett",
+  "records": [
+   {
+    "citationId": "demo-draft-1917",
+    "title": "World War I Draft Registration Cards, 1917-1918",
+    "description": "Registration State: Massachusetts; Registration County: Bristol; Roll: 1684199",
+    "imageFile": "wwi-draft-1917-bennett.png",
+    "facts": [
+     { "type": "Military", "date": "5 Jun 1917", "place": "Harwick, Massachusetts" }
+    ],
+    "transcribedFields": {
+     "fields": {
+      "Name": "Charles Bennett",
+      "Age": "19",
+      "Birth Date": "8 Aug 1897",
+      "Birthplace": "Harwick, Massachusetts",
+      "Occupation": "Blacksmith's helper",
+      "Nearest Relative": "George Bennett, father"
+     }
+    }
+   }
+  ]
+ }
+}
