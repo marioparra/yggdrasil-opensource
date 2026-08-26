@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { useTreeData, lifespan } from '../hooks/useTreeData.js';
+import { useTreeData } from '../hooks/useTreeData.js';
 import FamilyTreeChart from '../components/FamilyTreeChart.jsx';
 
 // The tree page, centred on one person at a time. The centre lives in

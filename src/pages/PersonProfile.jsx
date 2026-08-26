@@ -30,6 +30,8 @@ export default function PersonProfile() {
   const [addingFact, setAddingFact] = useState(false);
   const [saveError, setSaveError] = useState(null);
 
+  // Leaving a profile mid-edit shouldn't carry edit mode to the next person.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setEditing(false); setAddingFact(false); }, [id]);
 
   if (!person) {

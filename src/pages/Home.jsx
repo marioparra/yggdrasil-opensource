@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useTreeData, lifespan } from '../hooks/useTreeData.js';
 import { portraitOf } from '../utils/media.js';
-import SearchBar from '../components/SearchBar.jsx';
 import Avatar from '../components/Avatar.jsx';
 
 export default function Home() {
-  const { stats, getPerson, getMedia, getSpouses, rootId, treePath } = useTreeData();
+  const { getPerson, getMedia, getSpouses, rootId, treePath } = useTreeData();
   const featured = getPerson(rootId);
   // The matriarch gets equal billing with the patriarch on the homepage.
   // Her family line is its own separate lineage, and without a card here

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, NavLink, Link, Navigate, useParams,} from 'react-router-dom';
 import { TreeProvider, useTreeData } from './hooks/useTreeData.js';
-import { DEFAULT_TREE, getTreeBySlug, viewTreeMenu } from './trees.js';
+import { getTreeBySlug, viewTreeMenu } from './trees.js';
 import { IconHistory, IconSun, IconMoon } from './components/icons.jsx';
 import Home from './pages/Home.jsx';
 import SearchPage from './pages/SearchPage.jsx';

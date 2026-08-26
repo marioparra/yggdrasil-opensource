@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTreeData, lifespan } from '../hooks/useTreeData.js';
 import PanZoom from './PanZoom.jsx';
@@ -172,6 +172,9 @@ export default function FamilyTreeChart({ focalId, mode = 'focused', onSelect, t
   // a ResizeObserver for layout changes React can't see, like webfont swaps
   // and container resizes. Cheap enough because the setters bail out when
   // nothing actually moved.
+  // Measuring the DOM then storing the result is the point here; the
+  // setters bail out when nothing moved, so this can't cascade.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useLayoutEffect(measure);
   const setChartEl = useCallback((el) => {
     chartRef.current = el;

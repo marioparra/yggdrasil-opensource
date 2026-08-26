@@ -40,6 +40,8 @@ export default function PanZoom({ children, resetSignal, min = 0.2, max = 3, fit
     setT({ scale, x: (vw - cw * scale) / 2, y: 18 });
   }, [clamp, fitMode, focusX]);
 
+  // fit() has to read the rendered chart's size before setting the transform.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useLayoutEffect(() => { setAnimate(false); fit(); }, [fit, resetSignal]);
 
   const zoomAt = useCallback((clientX, clientY, factor) => {

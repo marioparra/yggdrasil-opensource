@@ -16,6 +16,8 @@ export default function SearchBar({ big = false, autoFocus = false, placeholder 
 
   const results = useMemo(() => (q.trim() ? search(q, 8) : []), [q, search]);
 
+  // Reset the keyboard highlight whenever the query changes.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setActive(0); }, [q]);
 
   // Close the dropdown when you click anywhere else on the page.
